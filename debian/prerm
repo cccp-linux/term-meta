@@ -1,0 +1,19 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+    remove)
+        rm -f /etc/xdg/foot/foot.ini
+        dpkg-divert --package term-meta --remove --rename /etc/xdg/foot/foot.ini
+        rmdir /etc/xdg/foot 2>/dev/null || true
+    ;;
+
+    upgrade|deconfigure|failed-upgrade) ;;
+
+    *)  echo "prerm called with unknown argument '$1'" >&2 ; exit 1 ;;
+esac
+
+#DEBHELPER#
+
+exit 0
+

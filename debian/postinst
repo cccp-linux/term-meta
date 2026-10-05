@@ -1,0 +1,20 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+    configure)
+        mkdir -p /etc/xdg/foot
+        dpkg-divert --package term-meta --add --rename \
+            --divert /etc/xdg/foot/foot.ini.example /etc/xdg/foot/foot.ini
+        cp /usr/share/term-meta/foot.ini /etc/xdg/foot/foot.ini
+        ;;
+
+    abort-upgrade|abort-remove|abort-deconfigure|triggered) ;;
+
+    *) echo "postinst called with unknown argument '$1'" >&2 ; exit 1 ;;
+esac
+
+#DEBHELPER#
+
+exit 0
+
