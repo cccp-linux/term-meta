@@ -1,3 +1,14 @@
+term-meta (0.33) unstable; urgency=medium
+
+  * foot: use diversion to install foot.ini
+  * tmux: install system-wide
+  * 40-vte.sh: install system-wide
+  * Move term helper script
+  * foot.ini: formatting
+  * Add support for OSC 7 and OSC 133A
+
+ -- Dimitry Ishenko <dimitry.ishenko@gmail.com>  Mon, 05 Oct 2026 18:24:48 -0400
+
 term-meta (0.32) unstable; urgency=medium
 
   * tmux.conf: add key bindings
